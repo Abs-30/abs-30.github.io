@@ -197,10 +197,10 @@ body.is-loading {
     overflow-y: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: 96px 24px 48px;
+    padding: 96px 24px 64px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     transform-style: preserve-3d;
     opacity: 0;
@@ -213,7 +213,7 @@ body.is-loading {
 .slide-3d > .slide-inner {
     width: 100%;
     max-width: 1160px;
-    margin: 0 auto;
+    margin: auto;
     transform-style: preserve-3d;
 }
 

@@ -160,10 +160,21 @@
         }, delay);
     }
 
-    // Wheel / Trackpad navigation
+    // Wheel / Trackpad navigation (respects internal slide scroll if taller than 100vh)
     window.addEventListener('wheel', (e) => {
         if (document.body.classList.contains('is-loading') || isTransitioning) return;
         if (Math.abs(e.deltaY) < 25) return;
+
+        const activeSlide = slides[currentSlide];
+        const canScroll = activeSlide.scrollHeight > activeSlide.clientHeight + 4;
+
+        if (canScroll) {
+            const atTop = activeSlide.scrollTop <= 2;
+            const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+            if (e.deltaY > 0 && !atBottom) return;
+            if (e.deltaY < 0 && !atTop) return;
+        }
+
         if (e.deltaY > 0) {
             goToSlide(currentSlide + 1);
         } else {
