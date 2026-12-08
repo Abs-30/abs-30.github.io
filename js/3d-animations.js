@@ -115,48 +115,97 @@
         });
     });
 
-    // 3. 3D Scroll-Reveal Observer
-    const sections = document.querySelectorAll('.section-3d');
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
+    // 3. 3D Slide Deck & Cube-Invoked Transition Controller
+    const slides = Array.from(document.querySelectorAll('.slide-3d'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-3d-dock a'));
+    const heroCube = document.querySelector('.cube-3d');
+    let currentSlide = 0;
+    let isTransitioning = false;
+
+    function goToSlide(targetIndex) {
+        if (isTransitioning || targetIndex === currentSlide) return;
+        if (targetIndex < 0 || targetIndex >= slides.length) return;
+
+        isTransitioning = true;
+        const leavingHome = currentSlide === 0 && targetIndex > 0;
+
+        if (leavingHome && heroCube) {
+            heroCube.classList.add('is-invoking');
+        }
+
+        const delay = leavingHome ? 240 : 0;
+        setTimeout(() => {
+            currentSlide = targetIndex;
+            slides.forEach((slide, idx) => {
+                slide.classList.remove('is-active', 'is-above');
+                if (idx === currentSlide) {
+                    slide.classList.add('is-active');
+                } else if (idx < currentSlide) {
+                    slide.classList.add('is-above');
                 }
             });
-        },
-        { threshold: 0.12 }
-    );
 
-    sections.forEach((sec) => observer.observe(sec));
-
-    // 3b. Continuous Scroll-Driven 3D Perspective Transitions
-    function updateScroll3D() {
-        const vh = window.innerHeight;
-        sections.forEach((sec) => {
-            if (!sec.classList.contains('is-visible')) return;
-            const rect = sec.getBoundingClientRect();
-            const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
-            const clamped = Math.max(-1, Math.min(1, centerOffset));
-            const rotateX = clamped * -6;
-            const translateZ = (1 - Math.abs(clamped)) * 20 - 10;
-            sec.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) translateZ(${translateZ.toFixed(1)}px)`;
-        });
-    }
-    window.addEventListener('scroll', () => requestAnimationFrame(updateScroll3D), { passive: true });
-
-    // 4. Active Nav Dock Link on Scroll
-    const navLinks = document.querySelectorAll('.nav-3d-dock a');
-    window.addEventListener('scroll', () => {
-        let current = 'home';
-        document.querySelectorAll('section[id]').forEach((sec) => {
-            if (window.scrollY >= sec.offsetTop - 220) {
-                current = sec.getAttribute('id');
+            if (currentSlide === 0 && heroCube) {
+                heroCube.classList.remove('is-invoking');
             }
-        });
 
-        navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+            const activeId = slides[currentSlide].getAttribute('id');
+            navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+            });
+
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 700);
+        }, delay);
+    }
+
+    // Wheel / Trackpad navigation
+    window.addEventListener('wheel', (e) => {
+        if (document.body.classList.contains('is-loading') || isTransitioning) return;
+        if (Math.abs(e.deltaY) < 25) return;
+        if (e.deltaY > 0) {
+            goToSlide(currentSlide + 1);
+        } else {
+            goToSlide(currentSlide - 1);
+        }
+    }, { passive: true });
+
+    // Touch swipe navigation for mobile
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+        if (document.body.classList.contains('is-loading') || isTransitioning) return;
+        const deltaY = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(deltaY) < 45) return;
+        if (deltaY > 0) {
+            goToSlide(currentSlide + 1);
+        } else {
+            goToSlide(currentSlide - 1);
+        }
+    }, { passive: true });
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+            goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            goToSlide(currentSlide - 1);
+        }
+    });
+
+    // Navbar & CTA click navigation
+    document.querySelectorAll('.nav-3d-dock a, #cta-explore-projects').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                const targetIdx = slides.findIndex((s) => s.getAttribute('id') === href.slice(1));
+                if (targetIdx !== -1) goToSlide(targetIdx);
+            }
         });
     });
 })();
