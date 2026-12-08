@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Shakir Wazeer — Electrical Engineer & Research Student specializing in Renewable Energy, BESS, Power Systems, and Smart Grid Technologies.">
     <title>Shakir Wazeer — Electrical Engineer &amp; Researcher</title>
     <link rel="icon" href="building.svg" type="image/svg+xml">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/3d-styles.css">
 </head>
 <body class="is-loading">
+    <!-- 3D Onboarding Preloader -->
     <div id="preloader-3d" aria-label="Loading 3D Experience">
         <div class="loader-cube-wrap">
             <div class="loader-cube">
@@ -30,19 +31,102 @@
         </div>
     </div>
 
+    <!-- Interactive 3D Starfield + Perspective Grid Canvas -->
     <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
 
+    <!-- Subtle Ambient Cursor Spotlight -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Top Floating HUD -->
+    <header class="hud-top" aria-label="Status and Controls">
+        <div class="hud-slide-indicator">
+            <span class="hud-slide-num" id="hud-slide-num">01</span>
+            <span class="hud-slide-sep">/ 05</span>
+            <span class="hud-slide-label" id="hud-slide-label">Home</span>
+        </div>
+
+        <div class="hud-right-group">
+            <div class="hud-color-wrap">
+                <button type="button" class="hud-color-pill" id="hud-color-pill" aria-expanded="false" aria-controls="spectrum-popover" title="Open Proportional RGB Time-Color Studio">
+                    <span class="hud-color-dot" id="hud-color-dot"></span>
+                    <span class="hud-color-hex" id="hud-color-hex">#06B6D4</span>
+                    <span class="hud-color-time" id="hud-color-time">00:00:00</span>
+                    <i class="fas fa-sliders-h hud-color-icon" aria-hidden="true"></i>
+                </button>
+
+                <div class="spectrum-popover" id="spectrum-popover" role="dialog" aria-label="Proportional RGB Time-Color Studio" hidden>
+                    <div class="spectrum-header">
+                        <span class="spectrum-title"><i class="fas fa-wave-square"></i> RGB Time Studio</span>
+                        <span class="spectrum-mode-badge" id="spectrum-mode-badge">LIVE</span>
+                    </div>
+
+                    <div class="spectrum-hex-row">
+                        <span class="spectrum-swatch" id="spectrum-swatch"></span>
+                        <code class="spectrum-hex-code" id="spectrum-hex-code">#06B6D4</code>
+                        <button type="button" class="spectrum-mini-btn" id="btn-copy-hex" title="Copy Hex">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+
+                    <div class="spectrum-sliders">
+                        <label class="spectrum-channel">
+                            <div class="channel-meta">
+                                <span>R &middot; Hours / 23</span>
+                                <span id="val-r">00h &rarr; 0</span>
+                            </div>
+                            <input type="range" id="slider-h" min="0" max="23" value="0" class="range-r">
+                        </label>
+                        <label class="spectrum-channel">
+                            <div class="channel-meta">
+                                <span>G &middot; Minutes / 59</span>
+                                <span id="val-g">00m &rarr; 0</span>
+                            </div>
+                            <input type="range" id="slider-m" min="0" max="59" value="0" class="range-g">
+                        </label>
+                        <label class="spectrum-channel">
+                            <div class="channel-meta">
+                                <span>B &middot; Seconds / 59</span>
+                                <span id="val-b">00s &rarr; 0</span>
+                            </div>
+                            <input type="range" id="slider-s" min="0" max="59" value="0" class="range-b">
+                        </label>
+                    </div>
+
+                    <div class="spectrum-presets">
+                        <button type="button" class="spectrum-preset-btn is-live-btn" id="btn-live-time">Live</button>
+                        <button type="button" class="spectrum-preset-btn" data-preset="06:48:55">Cyan</button>
+                        <button type="button" class="spectrum-preset-btn" data-preset="16:45:10">Amber</button>
+                        <button type="button" class="spectrum-preset-btn" data-preset="23:03:45">23:03:45</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-nav-arrows" aria-label="Slide Stepper">
+                <button type="button" class="hud-arrow-btn" id="btn-prev-slide" aria-label="Previous slide" title="Previous (Up Arrow)">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <button type="button" class="hud-arrow-btn" id="btn-next-slide" aria-label="Next slide" title="Next (Down Arrow)">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating 3D Dock Navigation (Right on desktop, Bottom on mobile) -->
     <nav class="nav-3d-dock" aria-label="Primary Navigation">
-        <a href="#home" class="active" aria-label="Home" title="Home"><i class="fas fa-home"></i></a>
-        <a href="#projects" aria-label="Projects" title="Projects"><i class="fas fa-cubes"></i></a>
-        <a href="#experience" aria-label="Experience" title="Experience"><i class="fas fa-briefcase"></i></a>
-        <a href="#credentials" aria-label="Credentials" title="Credentials"><i class="fas fa-award"></i></a>
-        <a href="#contact" aria-label="Connect" title="Connect"><i class="fas fa-envelope"></i></a>
+        <a href="#home" class="active" aria-label="Home" data-label="Home"><i class="fas fa-home"></i></a>
+        <a href="#projects" aria-label="Projects" data-label="Projects"><i class="fas fa-cubes"></i></a>
+        <a href="#experience" aria-label="Experience" data-label="Experience"><i class="fas fa-briefcase"></i></a>
+        <a href="#credentials" aria-label="Credentials" data-label="Credentials"><i class="fas fa-award"></i></a>
+        <a href="#contact" aria-label="Connect" data-label="Connect"><i class="fas fa-envelope"></i></a>
     </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast-3d" id="toast-3d" role="status" aria-live="polite"></div>
 
     <main id="slides-viewport">
         <!-- Slide 1: Home / Hero -->
-        <section id="home" class="slide-3d is-active">
+        <section id="home" class="slide-3d is-active" data-title="Home">
             <div class="slide-inner hero-3d">
                 <div class="hero-content">
                     <span class="hero-kicker">Shakir Wazeer // Colombo, Sri Lanka</span>
@@ -51,43 +135,86 @@
                         Experienced in renewable energy and battery energy storage systems (BESS), with a strong academic background in power systems, electronics, and smart grid technologies.
                     </p>
                     <div class="hero-actions">
-                        <a href="#projects" id="cta-explore-projects" class="btn-3d btn-3d-primary">
+                        <a href="#projects" id="cta-explore-projects" class="btn-3d btn-3d-primary magnetic-btn">
                             <span>Explore Projects</span>
                             <i class="fas fa-arrow-right"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/shakirwazeer/" target="_blank" rel="noopener noreferrer" id="cta-linkedin" class="btn-3d btn-3d-secondary">
+                        <a href="https://www.linkedin.com/in/shakirwazeer/" target="_blank" rel="noopener noreferrer" id="cta-linkedin" class="btn-3d btn-3d-secondary magnetic-btn">
                             <i class="fab fa-linkedin"></i>
                             <span>LinkedIn</span>
+                        </a>
+                        <a href="#contact" id="cta-contact" class="btn-3d btn-3d-secondary magnetic-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Contact</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="cube-stage" aria-label="Interactive 3D Skills Cube">
-                    <div class="cube-3d">
-                        <div class="cube-face face-front"><i class="fas fa-solar-panel"></i><span>Solar PV</span></div>
-                        <div class="cube-face face-back"><i class="fas fa-battery-full"></i><span>HV/LV BESS</span></div>
-                        <div class="cube-face face-right"><i class="fas fa-bolt"></i><span>Power Systems</span></div>
-                        <div class="cube-face face-left"><i class="fas fa-microchip"></i><span>Smart Grid</span></div>
-                        <div class="cube-face face-top"><i class="fas fa-drafting-compass"></i><span>CAD &amp; SLD</span></div>
-                        <div class="cube-face face-bottom"><i class="fas fa-chart-line"></i><span>MATLAB</span></div>
+                <div class="cube-stage-wrap">
+                    <div class="cube-stage" id="cube-stage" aria-label="Interactive 3D Skills Cube — drag to rotate">
+                        <div class="cube-orbit-ring ring-1" aria-hidden="true"></div>
+                        <div class="cube-orbit-ring ring-2" aria-hidden="true"></div>
+                        <div class="cube-3d" id="interactive-cube">
+                            <div class="cube-core" aria-hidden="true"></div>
+                            <div class="cube-face face-front" data-face="front" data-skill="Solar PV" data-detail="On-grid, hybrid &amp; off-grid PV systems (5 kW – 2 MW) from SLD design to utility interconnection." data-tags="5 kW – 2 MW|PVsyst|AutoCAD|Commissioning" data-target="projects" data-filter="solar">
+                                <i class="fas fa-solar-panel"></i><span>Solar PV</span>
+                            </div>
+                            <div class="cube-face face-back" data-face="back" data-skill="HV/LV BESS" data-detail="Modular LV (5–32 kWh, 200+ units) &amp; HV (up to 512 V DC) lithium-ion battery storage systems." data-tags="Up to 512 V DC|200+ Units|Multi-tier BMS|SolidWorks" data-target="projects" data-filter="bess">
+                                <i class="fas fa-battery-full"></i><span>HV/LV BESS</span>
+                            </div>
+                            <div class="cube-face face-right" data-face="right" data-skill="Power Systems" data-detail="Turbine-governor stability tuning, HV transmission &amp; distribution engineering across utility &amp; commercial sites." data-tags="CEB &amp; IPD|HV/LV Grid|Fault Analysis|Protection" data-target="experience" data-filter="">
+                                <i class="fas fa-bolt"></i><span>Power Systems</span>
+                            </div>
+                            <div class="cube-face face-left" data-face="left" data-skill="Smart Grid" data-detail="Intelligent grid integration, commercial LV distribution, panel boards &amp; ATS systems up to 630 A." data-tags="ATS up to 630 A|Switchgear|SLD|Coordination" data-target="projects" data-filter="grid">
+                                <i class="fas fa-microchip"></i><span>Smart Grid</span>
+                            </div>
+                            <div class="cube-face face-top" data-face="top" data-skill="CAD &amp; SLD" data-detail="Electrical schematics, 3D battery enclosure fabrication, and lighting &amp; PCB design workflows." data-tags="AutoCAD|SolidWorks|Blender|DIALux evo" data-target="credentials" data-filter="">
+                                <i class="fas fa-drafting-compass"></i><span>CAD &amp; SLD</span>
+                            </div>
+                            <div class="cube-face face-bottom" data-face="bottom" data-skill="MATLAB" data-detail="Validated MATLAB/Simulink turbine-governor dynamic modelling published at IEEE MERCon 2025." data-tags="Simulink|ETAP|Homer Pro|IEEE MERCon '25" data-target="credentials" data-filter="">
+                                <i class="fas fa-chart-line"></i><span>MATLAB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cube-quick-pills" id="cube-quick-pills" role="group" aria-label="Spin cube to skill">
+                        <button type="button" class="cube-pill" data-face="front">Solar PV</button>
+                        <button type="button" class="cube-pill" data-face="back">BESS</button>
+                        <button type="button" class="cube-pill" data-face="right">Power</button>
+                        <button type="button" class="cube-pill" data-face="left">Smart Grid</button>
+                        <button type="button" class="cube-pill" data-face="top">CAD</button>
+                        <button type="button" class="cube-pill" data-face="bottom">MATLAB</button>
+                    </div>
+                    <div class="cube-readout" id="cube-readout" aria-live="polite">
+                        <span class="cube-hint"><i class="fas fa-hand-pointer"></i> Drag cube to rotate &middot; Tap any face or pill to inspect</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Slide 2: Projects -->
-        <section id="projects" class="slide-3d">
+        <section id="projects" class="slide-3d" data-title="Projects">
             <div class="slide-inner">
-                <header class="section-header">
-                    <span class="section-tag">Engineering &amp; Research // Click cards to flip</span>
-                    <h2 class="section-title">Featured Projects</h2>
+                <header class="section-header section-header-flex">
+                    <div>
+                        <span class="section-tag">Engineering &amp; Research // Tap or press Enter to flip</span>
+                        <h2 class="section-title">Featured Projects</h2>
+                    </div>
+                    <div class="project-controls" role="toolbar" aria-label="Filter projects">
+                        <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+                        <button type="button" class="filter-chip" data-filter="bess">BESS</button>
+                        <button type="button" class="filter-chip" data-filter="solar">Solar PV</button>
+                        <button type="button" class="filter-chip" data-filter="grid">Grid &amp; LV</button>
+                        <button type="button" class="filter-chip filter-chip-action" id="btn-flip-all" title="Flip all cards">
+                            <i class="fas fa-sync-alt"></i> <span>Flip All</span>
+                        </button>
+                    </div>
                 </header>
 
                 <div class="projects-grid-3d">
-                    <article class="card-3d-wrapper" id="project-card-1">
+                    <article class="card-3d-wrapper" id="project-card-1" data-category="bess" tabindex="0" role="button" aria-pressed="false">
                         <div class="card-3d-inner">
                             <div class="card-3d-face card-3d-front">
-                                <div>
+                                <div class="card-3d-body">
                                     <div class="card-3d-icon"><i class="fas fa-car-battery"></i></div>
                                     <h3 class="card-3d-title">HV BESS Development</h3>
                                     <p class="card-3d-desc">Engineered, tested, and deployed HV Energy Storage Systems (up to 512 V DC) for off-grid &amp; hybrid solar.</p>
@@ -98,7 +225,8 @@
                                 </div>
                             </div>
                             <div class="card-3d-face card-3d-back">
-                                <div>
+                                <div class="card-3d-body">
+                                    <div class="card-3d-badge">Architecture &amp; Specs</div>
                                     <h3 class="card-3d-title">HV BESS Architecture</h3>
                                     <p class="card-3d-desc">Multi-tier BMS integration, cell-to-pack fabrication, and full site commissioning from fabrication to delivery.</p>
                                 </div>
@@ -110,10 +238,10 @@
                         </div>
                     </article>
 
-                    <article class="card-3d-wrapper" id="project-card-2">
+                    <article class="card-3d-wrapper" id="project-card-2" data-category="solar" tabindex="0" role="button" aria-pressed="false">
                         <div class="card-3d-inner">
                             <div class="card-3d-face card-3d-front">
-                                <div>
+                                <div class="card-3d-body">
                                     <div class="card-3d-icon"><i class="fas fa-solar-panel"></i></div>
                                     <h3 class="card-3d-title">Solar PV (5 kW – 2 MW)</h3>
                                     <p class="card-3d-desc">On-grid, hybrid, and off-grid Solar PV system design, supervision, testing, and commissioning.</p>
@@ -124,7 +252,8 @@
                                 </div>
                             </div>
                             <div class="card-3d-face card-3d-back">
-                                <div>
+                                <div class="card-3d-body">
+                                    <div class="card-3d-badge">Engineering Scope</div>
                                     <h3 class="card-3d-title">PV Engineering Scope</h3>
                                     <p class="card-3d-desc">Directed SLD design, array stringing, AC/DC cabling, switchgear installation, and utility interconnection.</p>
                                 </div>
@@ -136,10 +265,10 @@
                         </div>
                     </article>
 
-                    <article class="card-3d-wrapper" id="project-card-3">
+                    <article class="card-3d-wrapper" id="project-card-3" data-category="bess" tabindex="0" role="button" aria-pressed="false">
                         <div class="card-3d-inner">
                             <div class="card-3d-face card-3d-front">
-                                <div>
+                                <div class="card-3d-body">
                                     <div class="card-3d-icon"><i class="fas fa-battery-three-quarters"></i></div>
                                     <h3 class="card-3d-title">LV BESS (200+ Units)</h3>
                                     <p class="card-3d-desc">Modular 5 kWh to 32 kWh lithium-ion BESS for hybrid solar, e-bikes, and electric forklifts.</p>
@@ -150,7 +279,8 @@
                                 </div>
                             </div>
                             <div class="card-3d-face card-3d-back">
-                                <div>
+                                <div class="card-3d-body">
+                                    <div class="card-3d-badge">Production &amp; 3D CAD</div>
                                     <h3 class="card-3d-title">Fabrication &amp; Rollout</h3>
                                     <p class="card-3d-desc">Custom enclosures, SolidWorks/Blender 3D modeling, and commissioning of 200+ operational units.</p>
                                 </div>
@@ -162,10 +292,10 @@
                         </div>
                     </article>
 
-                    <article class="card-3d-wrapper" id="project-card-4">
+                    <article class="card-3d-wrapper" id="project-card-4" data-category="grid" tabindex="0" role="button" aria-pressed="false">
                         <div class="card-3d-inner">
                             <div class="card-3d-face card-3d-front">
-                                <div>
+                                <div class="card-3d-body">
                                     <div class="card-3d-icon"><i class="fas fa-plug"></i></div>
                                     <h3 class="card-3d-title">LV Distribution Systems</h3>
                                     <p class="card-3d-desc">End-to-end commercial &amp; residential LV electrical design, panel boards, and ATS up to 630 A.</p>
@@ -176,7 +306,8 @@
                                 </div>
                             </div>
                             <div class="card-3d-face card-3d-back">
-                                <div>
+                                <div class="card-3d-body">
+                                    <div class="card-3d-badge">Protection &amp; SLDs</div>
                                     <h3 class="card-3d-title">Protection &amp; SLDs</h3>
                                     <p class="card-3d-desc">Precise breaker sizing, protection coordination, distribution layouts, and custom panel board schematics.</p>
                                 </div>
@@ -188,10 +319,10 @@
                         </div>
                     </article>
 
-                    <article class="card-3d-wrapper" id="project-card-5">
+                    <article class="card-3d-wrapper" id="project-card-5" data-category="grid" tabindex="0" role="button" aria-pressed="false">
                         <div class="card-3d-inner">
                             <div class="card-3d-face card-3d-front">
-                                <div>
+                                <div class="card-3d-body">
                                     <div class="card-3d-icon"><i class="fas fa-wave-square"></i></div>
                                     <h3 class="card-3d-title">LVPS Governor Tuning</h3>
                                     <p class="card-3d-desc">Final Year Research: Modelling &amp; parameter tuning of Lakvijaya Power Station governor system.</p>
@@ -202,7 +333,8 @@
                                 </div>
                             </div>
                             <div class="card-3d-face card-3d-back">
-                                <div>
+                                <div class="card-3d-body">
+                                    <div class="card-3d-badge">IEEE Publication</div>
                                     <h3 class="card-3d-title">Grid Stability Research</h3>
                                     <p class="card-3d-desc">Validated MATLAB/Simulink turbine-governor model using historical fault data to optimize governor gain K.</p>
                                 </div>
@@ -218,7 +350,7 @@
         </section>
 
         <!-- Slide 3: Experience & Volunteering -->
-        <section id="experience" class="slide-3d">
+        <section id="experience" class="slide-3d" data-title="Experience">
             <div class="slide-inner">
                 <header class="section-header">
                     <span class="section-tag">Career &amp; Leadership</span>
@@ -226,28 +358,28 @@
                 </header>
 
                 <div class="timeline-3d">
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">Electrical Engineer — Phoenix Power Holdings (PVT) LTD</h3>
                             <span class="timeline-date">Jan 2026 — Present</span>
                         </div>
                         <p class="card-3d-desc">Engineered and commissioned solar PV (5 kW to 2 MW) and HV/LV BESS infrastructure, managing end-to-end design, custom battery pack fabrication, LV distribution systems, and Lightning Protection Systems.</p>
                     </div>
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">Junior Electrical Engineer — Phoenix Power Holdings (PVT) LTD</h3>
                             <span class="timeline-date">Dec 2024 — Dec 2025</span>
                         </div>
                         <p class="card-3d-desc">Designed commercial LV distribution schematics up to 630 V and supervised on-site installation, safety integration, and fault rectification for 12+ solar PV and BESS projects.</p>
                     </div>
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">Student Instructor — General Sir John Kotelawala Defence University</h3>
                             <span class="timeline-date">May 2024 — Dec 2024</span>
                         </div>
                         <p class="card-3d-desc">Delivered practical laboratory sessions on power systems, electrical machines and drives, and electrical installations.</p>
                     </div>
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">Electrical Engineering Intern — IPD Colombo &amp; CEB</h3>
                             <span class="timeline-date">Oct 2023 — Mar 2024</span>
@@ -258,8 +390,8 @@
             </div>
         </section>
 
-        <!-- Slide 4: Credentials (Education, Awards, Publication, Skills, Volunteering) -->
-        <section id="credentials" class="slide-3d">
+        <!-- Slide 4: Credentials -->
+        <section id="credentials" class="slide-3d" data-title="Credentials">
             <div class="slide-inner">
                 <header class="section-header">
                     <span class="section-tag">Academic &amp; Technical Profile</span>
@@ -267,28 +399,28 @@
                 </header>
 
                 <div class="timeline-3d">
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">BSc Eng (Hons), Electrical &amp; Electronic Engineering — KDU</h3>
                             <span class="timeline-date">2021 — 2025 · GPA 3.86/4.0</span>
                         </div>
                         <p class="card-3d-desc">First Class Honours · Gold Medal (Best Academic Performance) &amp; Trophy (Best Overall Performance) · Vice Chancellor's List (4 years).</p>
                     </div>
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">IEEE MERCon 2025 Publication</h3>
                             <span class="timeline-date">Aug 2025 · doi: 10.1109/MERCon67903.2025.11217083</span>
                         </div>
                         <p class="card-3d-desc">Modelling and parameter tuning of the governor system at Lakvijaya Power Station for Turbine Load Control mode of operation for enhanced stability (pp. 752–757).</p>
                     </div>
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">Technical Stack &amp; Tools</h3>
                             <span class="timeline-date">Simulation &amp; CAD</span>
                         </div>
                         <p class="card-3d-desc"><strong>Simulation:</strong> MATLAB, Simulink, PVsyst, Homer Pro, ETAP, Siemens LOGO!Soft, Python · <strong>Design:</strong> AutoCAD, DIALux evo, SolidWorks, Blender, Proteus, Autodesk Eagle.</p>
                     </div>
-                    <div class="timeline-item-3d">
+                    <div class="timeline-item-3d tilt-surface">
                         <div class="timeline-meta">
                             <h3 class="timeline-role">IEEE PES &amp; Leadership Volunteering</h3>
                             <span class="timeline-date">2023 — Present</span>
@@ -300,24 +432,31 @@
         </section>
 
         <!-- Slide 5: Contact -->
-        <section id="contact" class="slide-3d">
-            <div class="slide-inner footer-3d" style="border-top: none; margin-top: 0;">
+        <section id="contact" class="slide-3d" data-title="Connect">
+            <div class="slide-inner footer-3d">
                 <header class="section-header">
                     <span class="section-tag">Colombo, Sri Lanka</span>
                     <h2 class="section-title">Connect with Shakir</h2>
                 </header>
-                <p class="hero-subtitle" style="margin: 0 auto 28px;">
-                    <a href="mailto:shakirwazeer10@gmail.com" style="color: var(--accent-cyan); text-decoration: none;">shakirwazeer10@gmail.com</a>
-                    &nbsp;&middot;&nbsp;
-                    <a href="tel:+94764242727" style="color: var(--text-primary); text-decoration: none;">+94 76 424 2727</a>
-                </p>
-                <div class="social-links-3d">
-                    <a href="https://www.linkedin.com/in/shakirwazeer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/Abs-30" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:shakirwazeer10@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://x.com/ShakirWazeer" target="_blank" rel="noopener noreferrer" aria-label="X Twitter"><i class="fab fa-x-twitter"></i></a>
+                <div class="contact-cards-row">
+                    <button type="button" class="contact-pill tilt-surface" data-copy="shakirwazeer10@gmail.com">
+                        <i class="fas fa-envelope"></i>
+                        <span>shakirwazeer10@gmail.com</span>
+                        <small>Copy</small>
+                    </button>
+                    <button type="button" class="contact-pill tilt-surface" data-copy="+94764242727">
+                        <i class="fas fa-phone"></i>
+                        <span>+94 76 424 2727</span>
+                        <small>Copy</small>
+                    </button>
                 </div>
-                <p>&copy; 2026 Shakir Wazeer. All rights reserved.</p>
+                <div class="social-links-3d">
+                    <a href="https://www.linkedin.com/in/shakirwazeer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Abs-30" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:shakirwazeer10@gmail.com" aria-label="Email" title="Send Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://x.com/ShakirWazeer" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+                </div>
+                <p class="footer-copy">&copy; 2026 Shakir Wazeer. All rights reserved.</p>
             </div>
         </section>
     </main>
