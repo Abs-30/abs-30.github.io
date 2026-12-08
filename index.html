@@ -3,112 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maintenance</title>
+    <meta name="description" content="Shakir Wazeer (Abs-30) — Software Engineer & Builder. Interactive 3D portfolio showcasing projects, experience, and engineering craft.">
+    <title>Shakir Wazeer — Interactive 3D Portfolio</title>
     <link rel="icon" href="building.svg" type="image/svg+xml">
-    <style>
-        body {
-            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, sans-serif;
-            text-align: center;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-        .message {
-            max-width: 600px;
-            padding: 40px;
-            background: #ffffff38;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.195);
-            border-radius: 12px;
-            z-index: 1;
-        }
-        .icon {
-            width: 70px;
-            height: 70px;
-            margin-bottom: 20px;
-        }
-        h1 {
-            font-size: 2em;
-            margin-bottom: 10px;
-        }
-        p {
-            font-size: 1.2em;
-            margin: 0;
-        }
-        .doodle {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60px;
-    height: 60px;
-    background: rgba(231, 0, 12, 0.8);
-    
-    border-radius: 50%;
-   
-    transition: transform 0.05s linear;
-    pointer-events: none;
-    backdrop-filter: blur(2px);
-}
-
-        
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="css/3d-styles.css">
 </head>
 <body>
-    <div class="doodle"></div>
-    <div class="message">
-        <img class="icon" src="image.png" alt="Building Icon">
-        <h1>The Blog is Under Maintenance</h1>
-        <p>Please visit later.</p>
-    </div>
-    <script>
-        const doodle = document.querySelector('.doodle');
-        let x = Math.random() * window.innerWidth;
-        let y = Math.random() * window.innerHeight;
-        let dx = (Math.random() - 0.5) * 8;
-        let dy = (Math.random() - 0.5) * 8;
-    
-        let targetX = null;
-        let targetY = null;
-        let lastMouseTime = Date.now();
-    
-        document.addEventListener('mousemove', (e) => {
-            targetX = e.clientX - doodle.offsetWidth / 2;
-            targetY = e.clientY - doodle.offsetHeight / 2;
-            lastMouseTime = Date.now();
-        });
-    
-        function moveDoodle() {
-            const now = Date.now();
-    
-            // If mouse moved recently, attract the doodle to the mouse
-            if (targetX !== null && now - lastMouseTime < 1000) {
-                const lerpFactor = 0.1;
-                x += (targetX - x) * lerpFactor;
-                y += (targetY - y) * lerpFactor;
-            } else {
-                // Bounce logic
-                x += dx;
-                y += dy;
-    
-                if (x <= 0 || x + 50 >= window.innerWidth) {
-                    dx = -dx;
-                }
-                if (y <= 0 || y + 50 >= window.innerHeight) {
-                    dy = -dy;
-                }
-            }
-    
-            doodle.style.transform = `translate(${x}px, ${y}px)`;
-            requestAnimationFrame(moveDoodle);
-        }
-    
-        moveDoodle();
-    </script>
-    
+    <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+    <nav class="nav-3d-dock" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Connect</a>
+    </nav>
+
+    <main>
+        <section id="home" class="hero-3d">
+            <div class="hero-content">
+                <span class="hero-kicker">Shakir Wazeer // Abs-30</span>
+                <h1 class="hero-title">Building systems &amp; interfaces in three dimensions.</h1>
+                <p class="hero-subtitle">
+                    Software engineer focused on resilient architecture, interactive web experiences, and developer tooling.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" id="cta-explore-projects" class="btn-3d btn-3d-primary">
+                        <span>Explore Projects</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="https://github.com/Abs-30" target="_blank" rel="noopener noreferrer" id="cta-github" class="btn-3d btn-3d-secondary">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="cube-stage" aria-label="Interactive 3D Skills Cube">
+                <div class="cube-3d">
+                    <div class="cube-face face-front"><i class="fas fa-code"></i><span>Engineering</span></div>
+                    <div class="cube-face face-back"><i class="fas fa-cubes"></i><span>3D Web</span></div>
+                    <div class="cube-face face-right"><i class="fas fa-server"></i><span>Systems</span></div>
+                    <div class="cube-face face-left"><i class="fas fa-bolt"></i><span>Performance</span></div>
+                    <div class="cube-face face-top"><i class="fas fa-layer-group"></i><span>Architecture</span></div>
+                    <div class="cube-face face-bottom"><i class="fas fa-terminal"></i><span>Tooling</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-3d">
+            <header class="section-header">
+                <span class="section-tag">Selected Work // Click cards to flip</span>
+                <h2 class="section-title">Featured Projects</h2>
+            </header>
+
+            <div class="projects-grid-3d">
+                <article class="card-3d-wrapper" id="project-card-1">
+                    <div class="card-3d-inner">
+                        <div class="card-3d-face card-3d-front">
+                            <div>
+                                <div class="card-3d-icon"><i class="fas fa-cube"></i></div>
+                                <h3 class="card-3d-title">3D Spatial Portfolio</h3>
+                                <p class="card-3d-desc">Hardware-accelerated CSS3D &amp; Canvas depth-field experience with real-time perspective tilt.</p>
+                            </div>
+                            <div class="card-3d-footer">
+                                <span>HTML5 / CSS3D / JS</span>
+                                <span>Flip for specs &rarr;</span>
+                            </div>
+                        </div>
+                        <div class="card-3d-face card-3d-back">
+                            <div>
+                                <h3 class="card-3d-title">Architecture &amp; Specs</h3>
+                                <p class="card-3d-desc">Zero-dependency 60fps 3D starfield projection, IntersectionObserver scroll transforms, and preserve-3d card physics.</p>
+                            </div>
+                            <div class="card-3d-footer">
+                                <span>Status: Live</span>
+                                <span>&larr; Flip back</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-3d-wrapper" id="project-card-2">
+                    <div class="card-3d-inner">
+                        <div class="card-3d-face card-3d-front">
+                            <div>
+                                <div class="card-3d-icon"><i class="fas fa-network-wired"></i></div>
+                                <h3 class="card-3d-title">Distributed Task Engine</h3>
+                                <p class="card-3d-desc">High-throughput worker orchestration with fault-tolerant queues and real-time telemetry.</p>
+                            </div>
+                            <div class="card-3d-footer">
+                                <span>Systems / Backend</span>
+                                <span>Flip for specs &rarr;</span>
+                            </div>
+                        </div>
+                        <div class="card-3d-face card-3d-back">
+                            <div>
+                                <h3 class="card-3d-title">Key Highlights</h3>
+                                <p class="card-3d-desc">Designed for low-latency scheduling, automatic retries with exponential backoff, and clean observability.</p>
+                            </div>
+                            <div class="card-3d-footer">
+                                <span>Status: Production</span>
+                                <span>&larr; Flip back</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-3d-wrapper" id="project-card-3">
+                    <div class="card-3d-inner">
+                        <div class="card-3d-face card-3d-front">
+                            <div>
+                                <div class="card-3d-icon"><i class="fas fa-terminal"></i></div>
+                                <h3 class="card-3d-title">Developer CLI Suite</h3>
+                                <p class="card-3d-desc">Ergonomic command-line utilities for automating environment setup, builds, and deployments.</p>
+                            </div>
+                            <div class="card-3d-footer">
+                                <span>CLI / Automation</span>
+                                <span>Flip for specs &rarr;</span>
+                            </div>
+                        </div>
+                        <div class="card-3d-face card-3d-back">
+                            <div>
+                                <h3 class="card-3d-title">Key Highlights</h3>
+                                <p class="card-3d-desc">Idempotent provisioning scripts, structured logging, and cross-platform shell compatibility.</p>
+                            </div>
+                            <div class="card-3d-footer">
+                                <span>Status: Open Source</span>
+                                <span>&larr; Flip back</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience" class="section-3d">
+            <header class="section-header">
+                <span class="section-tag">Career &amp; Craft</span>
+                <h2 class="section-title">Experience</h2>
+            </header>
+
+            <div class="timeline-3d">
+                <div class="timeline-item-3d">
+                    <div class="timeline-meta">
+                        <h3 class="timeline-role">Software Engineer</h3>
+                        <span class="timeline-date">Present</span>
+                    </div>
+                    <p class="card-3d-desc">Architecting scalable web applications, interactive frontends, and automated developer workflows.</p>
+                </div>
+                <div class="timeline-item-3d">
+                    <div class="timeline-meta">
+                        <h3 class="timeline-role">Open Source Contributor</h3>
+                        <span class="timeline-date">Ongoing</span>
+                    </div>
+                    <p class="card-3d-desc">Building and maintaining community tools, web experiments, and performance-focused libraries on GitHub.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="footer-3d">
+        <div class="social-links-3d">
+            <a href="https://github.com/Abs-30" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/shakirwazeer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://x.com/ShakirWazeer" target="_blank" rel="noopener noreferrer" aria-label="X Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/shakir.wazeer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2026 Shakir Wazeer. Crafted with 3D CSS &amp; Canvas.</p>
+    </footer>
+
+    <script src="js/3d-animations.js"></script>
 </body>
 </html>
