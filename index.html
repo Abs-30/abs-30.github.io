@@ -12,7 +12,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="css/3d-styles.css">
 </head>
-<body>
+<body class="is-loading">
+    <div id="preloader-3d" aria-label="Loading 3D Experience">
+        <div class="loader-cube-wrap">
+            <div class="loader-cube">
+                <div class="loader-face f1"></div>
+                <div class="loader-face f2"></div>
+                <div class="loader-face f3"></div>
+                <div class="loader-face f4"></div>
+                <div class="loader-face f5"></div>
+                <div class="loader-face f6"></div>
+            </div>
+        </div>
+        <div class="loader-status">Initializing 3D Space // <span id="loader-percent">0%</span></div>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loader-bar-fill"></div>
+        </div>
+    </div>
+
     <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
 
     <nav class="nav-3d-dock" aria-label="Primary Navigation">

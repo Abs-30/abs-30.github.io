@@ -1,4 +1,29 @@
 (() => {
+    // 0. Epic 3D Onboarding Preloader
+    const preloader = document.getElementById('preloader-3d');
+    const barFill = document.getElementById('loader-bar-fill');
+    const percentText = document.getElementById('loader-percent');
+
+    if (preloader && barFill && percentText) {
+        let progress = 0;
+        const tick = setInterval(() => {
+            progress += Math.floor(Math.random() * 14) + 8;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(tick);
+                barFill.style.width = '100%';
+                percentText.textContent = '100%';
+                setTimeout(() => {
+                    preloader.classList.add('is-done');
+                    document.body.classList.remove('is-loading');
+                }, 260);
+            } else {
+                barFill.style.width = `${progress}%`;
+                percentText.textContent = `${progress}%`;
+            }
+        }, 55);
+    }
+
     // 1. 3D Depth Starfield Canvas
     const canvas = document.getElementById('bg-3d-canvas');
     if (canvas) {
@@ -104,6 +129,21 @@
     );
 
     sections.forEach((sec) => observer.observe(sec));
+
+    // 3b. Continuous Scroll-Driven 3D Perspective Transitions
+    function updateScroll3D() {
+        const vh = window.innerHeight;
+        sections.forEach((sec) => {
+            if (!sec.classList.contains('is-visible')) return;
+            const rect = sec.getBoundingClientRect();
+            const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+            const clamped = Math.max(-1, Math.min(1, centerOffset));
+            const rotateX = clamped * -6;
+            const translateZ = (1 - Math.abs(clamped)) * 20 - 10;
+            sec.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) translateZ(${translateZ.toFixed(1)}px)`;
+        });
+    }
+    window.addEventListener('scroll', () => requestAnimationFrame(updateScroll3D), { passive: true });
 
     // 4. Active Nav Dock Link on Scroll
     const navLinks = document.querySelectorAll('.nav-3d-dock a');
