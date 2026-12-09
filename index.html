@@ -102,6 +102,9 @@
             </div>
 
             <div class="hud-nav-arrows" aria-label="Slide Stepper">
+                <button type="button" class="hud-arrow-btn" id="btn-cmd-palette" aria-label="Open Command Palette" title="Quick Commands (Ctrl+K)">
+                    <i class="fas fa-terminal"></i>
+                </button>
                 <button type="button" class="hud-arrow-btn" id="btn-prev-slide" aria-label="Previous slide" title="Previous (Up Arrow)">
                     <i class="fas fa-chevron-up"></i>
                 </button>
@@ -112,7 +115,26 @@
         </div>
     </header>
 
-    <!-- Floating 3D Dock Navigation (Right on desktop, Bottom on mobile) -->
+    <!-- Floating 3D Geometric Shapes Layer -->
+    <div id="shapes-3d-layer" aria-hidden="true">
+        <div class="floating-3d-shape shape-prism" data-depth="0.04">
+            <div class="prism-face pf-1"></div>
+            <div class="prism-face pf-2"></div>
+            <div class="prism-face pf-3"></div>
+            <div class="prism-face pf-4"></div>
+        </div>
+        <div class="floating-3d-shape shape-gyro" data-depth="0.06">
+            <div class="gyro-ring gr-1"></div>
+            <div class="gyro-ring gr-2"></div>
+            <div class="gyro-ring gr-3"></div>
+        </div>
+        <div class="floating-3d-shape shape-diamond" data-depth="0.03">
+            <div class="diamond-face df-1"></div>
+            <div class="diamond-face df-2"></div>
+        </div>
+    </div>
+
+    <!-- Floating 3D Dock Navigation (Top Center) -->
     <nav class="nav-3d-dock" aria-label="Primary Navigation">
         <a href="#home" class="active" aria-label="Home" data-label="Home"><i class="fas fa-home"></i></a>
         <a href="#projects" aria-label="Projects" data-label="Projects"><i class="fas fa-cubes"></i></a>
@@ -120,6 +142,27 @@
         <a href="#credentials" aria-label="Credentials" data-label="Credentials"><i class="fas fa-award"></i></a>
         <a href="#contact" aria-label="Connect" data-label="Connect"><i class="fas fa-envelope"></i></a>
     </nav>
+
+    <!-- 3D Command Palette Modal (Ctrl+K / Cmd+K) -->
+    <div class="cmd-palette-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick Command Palette" hidden>
+        <div class="cmd-palette-panel">
+            <div class="cmd-palette-header">
+                <i class="fas fa-terminal"></i>
+                <input type="text" id="cmd-palette-input" placeholder="Type a command or jump to slide..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="cmd-palette-list" id="cmd-palette-list">
+                <button type="button" class="cmd-item" data-action="slide" data-target="home"><i class="fas fa-home"></i><span>Go to Home</span><kbd>1</kbd></button>
+                <button type="button" class="cmd-item" data-action="slide" data-target="projects"><i class="fas fa-cubes"></i><span>Go to Projects</span><kbd>2</kbd></button>
+                <button type="button" class="cmd-item" data-action="slide" data-target="experience"><i class="fas fa-briefcase"></i><span>Go to Experience</span><kbd>3</kbd></button>
+                <button type="button" class="cmd-item" data-action="slide" data-target="credentials"><i class="fas fa-award"></i><span>Go to Credentials</span><kbd>4</kbd></button>
+                <button type="button" class="cmd-item" data-action="slide" data-target="contact"><i class="fas fa-envelope"></i><span>Go to Connect</span><kbd>5</kbd></button>
+                <button type="button" class="cmd-item" data-action="warp"><i class="fas fa-rocket"></i><span>Toggle 3D Warp Speed</span><kbd>W</kbd></button>
+                <button type="button" class="cmd-item" data-action="parallax"><i class="fas fa-vr-cardboard"></i><span>Toggle 3D Camera Parallax</span><kbd>P</kbd></button>
+                <button type="button" class="cmd-item" data-action="copy-email"><i class="fas fa-copy"></i><span>Copy Email Address</span><kbd>E</kbd></button>
+            </div>
+        </div>
+    </div>
 
     <!-- Toast Notification -->
     <div class="toast-3d" id="toast-3d" role="status" aria-live="polite"></div>

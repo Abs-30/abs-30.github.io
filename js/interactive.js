@@ -1,7 +1,18 @@
 (() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    // Typing role animation
+    // Helper toast (uses existing #toast-3d)
+    function showToast(msg) {
+        const toast = document.getElementById('toast-3d');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-shown');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('is-shown'), 2000);
+    }
+
+    // 1. Typing role animation
     const typed = document.getElementById('typed-role');
     const roles = [
         'Solar PV systems: 5 kW to 2 MW',
@@ -26,7 +37,7 @@
         }
     }
 
-    // Animated stat counters (start once the preloader is gone)
+    // 2. Animated stat counters (start once the preloader is gone)
     let counted = false;
     function runCounters() {
         if (counted || document.body.classList.contains('is-loading')) return;
@@ -47,9 +58,10 @@
     runCounters();
     new MutationObserver(runCounters).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-    // Click ripple
+    // 3. Click ripple
     if (!reduceMotion) {
         addEventListener('click', (e) => {
+            if (e.target.closest('.cmd-palette-panel')) return;
             const r = document.createElement('span');
             r.className = 'click-ripple';
             r.style.left = `${e.clientX}px`;
@@ -58,4 +70,117 @@
             setTimeout(() => r.remove(), 650);
         });
     }
+
+    // 4. Smooth Spring-Damped 3D Camera Parallax (Desktop)
+    let parallaxEnabled = !reduceMotion && !isCoarsePointer;
+    let targetPX = 0, targetPY = 0, curPX = 0, curPY = 0;
+    const shapesLayer = document.getElementById('shapes-3d-layer');
+
+    if (!reduceMotion && !isCoarsePointer) {
+        addEventListener('mousemove', (e) => {
+            targetPX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetPY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        (function parallaxLoop() {
+            curPX += (targetPX - curPX) * 0.08;
+            curPY += (targetPY - curPY) * 0.08;
+
+            if (parallaxEnabled && shapesLayer) {
+                shapesLayer.style.transform = `translate3d(${(-curPX * 18).toFixed(1)}px, ${(-curPY * 14).toFixed(1)}px, 0)`;
+            } else if (shapesLayer) {
+                shapesLayer.style.transform = '';
+            }
+            requestAnimationFrame(parallaxLoop);
+        })();
+    }
+
+    // 5. 3D Warp Speed Mode
+    function toggleWarp() {
+        const active = document.body.classList.toggle('warp-mode');
+        showToast(active ? '3D Warp Speed: ON' : '3D Warp Speed: OFF');
+    }
+
+    function toggleParallax() {
+        parallaxEnabled = !parallaxEnabled;
+        showToast(parallaxEnabled ? '3D Camera Parallax: ON' : '3D Camera Parallax: OFF');
+    }
+
+    // 6. 3D Command Palette (Ctrl+K / Cmd+K / HUD button)
+    const palette = document.getElementById('cmd-palette');
+    const paletteInput = document.getElementById('cmd-palette-input');
+    const paletteBtn = document.getElementById('btn-cmd-palette');
+    const cmdItems = Array.from(document.querySelectorAll('#cmd-palette-list .cmd-item'));
+
+    function openPalette() {
+        if (!palette) return;
+        palette.hidden = false;
+        if (paletteInput) {
+            paletteInput.value = '';
+            filterCommands('');
+            setTimeout(() => paletteInput.focus(), 30);
+        }
+    }
+
+    function closePalette() {
+        if (!palette) return;
+        palette.hidden = true;
+    }
+
+    function filterCommands(query) {
+        const q = query.trim().toLowerCase();
+        cmdItems.forEach((item) => {
+            const text = item.textContent.toLowerCase();
+            item.style.display = text.includes(q) ? 'flex' : 'none';
+        });
+    }
+
+    function runCommand(item) {
+        const action = item.dataset.action;
+        closePalette();
+        if (action === 'slide') {
+            const link = document.querySelector(`.nav-3d-dock a[href="#${item.dataset.target}"]`);
+            if (link) link.click();
+        } else if (action === 'warp') {
+            toggleWarp();
+        } else if (action === 'parallax') {
+            toggleParallax();
+        } else if (action === 'copy-email') {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText('shakirwazeer10@gmail.com').then(() => showToast('Copied shakirwazeer10@gmail.com'));
+            }
+        }
+    }
+
+    if (paletteBtn) paletteBtn.addEventListener('click', openPalette);
+    if (palette) {
+        palette.addEventListener('click', (e) => {
+            if (e.target === palette) closePalette();
+        });
+    }
+    if (paletteInput) {
+        paletteInput.addEventListener('input', (e) => filterCommands(e.target.value));
+        paletteInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const firstVisible = cmdItems.find((i) => i.style.display !== 'none');
+                if (firstVisible) runCommand(firstVisible);
+            }
+        });
+    }
+    cmdItems.forEach((item) => item.addEventListener('click', () => runCommand(item)));
+
+    addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            palette && palette.hidden ? openPalette() : closePalette();
+            return;
+        }
+        if (e.key === 'Escape' && palette && !palette.hidden) {
+            closePalette();
+            return;
+        }
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key.toLowerCase() === 'w' && !e.ctrlKey && !e.metaKey) toggleWarp();
+        if (e.key.toLowerCase() === 'p' && !e.ctrlKey && !e.metaKey) toggleParallax();
+    });
 })();

@@ -1683,3 +1683,233 @@ body.is-loading {
 @media (prefers-reduced-motion: reduce) {
     .type-caret, .click-ripple { animation: none; }
 }
+
+/* ===== Smoothness, Floating 3D Shapes & Command Palette ===== */
+.slide-3d,
+.cube-3d,
+.card-3d-inner,
+.floating-3d-shape {
+    will-change: transform, opacity;
+}
+
+#shapes-3d-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    perspective: 1200px;
+    overflow: hidden;
+}
+
+.floating-3d-shape {
+    position: absolute;
+    transform-style: preserve-3d;
+    opacity: 0.42;
+    transition: opacity 0.5s ease;
+}
+
+body.warp-mode .floating-3d-shape {
+    opacity: 0.8;
+}
+
+/* Shape 1: Floating 3D Wireframe Prism (top-left) */
+.shape-prism {
+    top: 16%;
+    left: 6%;
+    width: 64px;
+    height: 64px;
+    animation: floatPrism3D 18s infinite linear;
+}
+
+.prism-face {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border: 1px solid rgba(var(--time-color-rgb, 6, 182, 212), 0.35);
+    background: rgba(var(--time-color-rgb, 6, 182, 212), 0.03);
+}
+
+.pf-1 { transform: rotateY(0deg) translateZ(32px); }
+.pf-2 { transform: rotateY(90deg) translateZ(32px); }
+.pf-3 { transform: rotateY(180deg) translateZ(32px); }
+.pf-4 { transform: rotateY(-90deg) translateZ(32px); }
+
+@keyframes floatPrism3D {
+    0%   { transform: rotateX(15deg) rotateY(0deg) rotateZ(0deg) translateY(0px); }
+    50%  { transform: rotateX(195deg) rotateY(180deg) rotateZ(20deg) translateY(-18px); }
+    100% { transform: rotateX(375deg) rotateY(360deg) rotateZ(0deg) translateY(0px); }
+}
+
+/* Shape 2: Floating 3D Gyroscope (bottom-right) */
+.shape-gyro {
+    bottom: 14%;
+    right: 7%;
+    width: 96px;
+    height: 96px;
+    animation: floatGyro3D 22s infinite linear;
+}
+
+.gyro-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(var(--time-color-rgb, 6, 182, 212), 0.32);
+}
+
+.gr-1 { transform: rotateX(65deg); }
+.gr-2 { transform: rotateY(65deg); }
+.gr-3 { transform: rotateX(65deg) rotateY(65deg); }
+
+@keyframes floatGyro3D {
+    0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+/* Shape 3: Floating 3D Diamond (bottom-left) */
+.shape-diamond {
+    bottom: 20%;
+    left: 10%;
+    width: 48px;
+    height: 48px;
+    animation: floatDiamond3D 14s infinite ease-in-out;
+}
+
+.diamond-face {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    background: rgba(245, 158, 11, 0.04);
+}
+
+.df-1 { transform: rotate(45deg) rotateX(45deg); }
+.df-2 { transform: rotate(45deg) rotateY(45deg); }
+
+@keyframes floatDiamond3D {
+    0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); }
+    50%      { transform: translateY(-22px) rotateY(180deg) rotateX(45deg); }
+}
+
+/* Warp Speed Boost */
+body.warp-mode .shape-prism { animation-duration: 3.5s; }
+body.warp-mode .shape-gyro { animation-duration: 4s; }
+body.warp-mode .shape-diamond { animation-duration: 2.8s; }
+body.warp-mode .cube-orbit-ring { animation-duration: 2.5s !important; }
+body.warp-mode #slides-viewport {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(0.985);
+}
+
+/* 3D Command Palette Modal */
+.cmd-palette-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 25000;
+    background: rgba(6, 9, 14, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 14vh;
+    perspective: 1200px;
+}
+
+.cmd-palette-backdrop[hidden] {
+    display: none;
+}
+
+.cmd-palette-panel {
+    width: min(520px, calc(100vw - 32px));
+    background: rgba(18, 23, 33, 0.96);
+    border: 1px solid rgba(var(--time-color-rgb, 6, 182, 212), 0.35);
+    border-radius: 16px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    animation: cmdPop3D 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cmdPop3D {
+    0%   { opacity: 0; transform: translateY(-16px) rotateX(12deg) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+}
+
+.cmd-palette-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--accent-cyan);
+}
+
+.cmd-palette-header input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+}
+
+.cmd-palette-header kbd,
+.cmd-item kbd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(241, 245, 249, 0.08);
+    color: var(--text-secondary);
+}
+
+.cmd-palette-list {
+    padding: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cmd-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.cmd-item i {
+    width: 18px;
+    text-align: center;
+    color: var(--accent-cyan);
+}
+
+.cmd-item span {
+    flex: 1;
+}
+
+.cmd-item:hover,
+.cmd-item:focus-visible {
+    background: rgba(var(--time-color-rgb, 6, 182, 212), 0.14);
+    transform: translateX(4px);
+    outline: none;
+}
+
+@media (max-width: 640px) {
+    .shape-prism, .shape-diamond { display: none; }
+    .shape-gyro { width: 70px; height: 70px; bottom: 8%; right: 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-3d-shape { animation: none !important; }
+}
