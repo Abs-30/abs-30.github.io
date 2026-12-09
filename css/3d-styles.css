@@ -532,15 +532,15 @@ body.is-loading {
    ================================ */
 .nav-3d-dock {
     position: fixed;
-    right: max(18px, env(safe-area-inset-right));
-    top: 50%;
-    left: auto;
-    transform: translateY(-50%);
+    top: max(14px, env(safe-area-inset-top));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     z-index: 10000;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 10px 8px;
+    flex-direction: row;
+    gap: 8px;
+    padding: 6px 10px;
     background: rgba(18, 23, 33, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -567,9 +567,9 @@ body.is-loading {
 .nav-3d-dock a::before {
     content: attr(data-label);
     position: absolute;
-    right: calc(100% + 12px);
-    top: 50%;
-    transform: translateY(-50%) translateX(6px);
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
     padding: 5px 10px;
     border-radius: 8px;
     background: rgba(18, 23, 33, 0.94);
@@ -585,14 +585,14 @@ body.is-loading {
 
 .nav-3d-dock a:hover::before {
     opacity: 1;
-    transform: translateY(-50%) translateX(0);
+    transform: translateX(-50%) translateY(0);
 }
 
 .nav-3d-dock a:hover,
 .nav-3d-dock a.active {
     color: var(--time-color-contrast);
     background: var(--accent-cyan);
-    transform: translateX(-3px) scale(1.07);
+    transform: translateY(2px) scale(1.07);
     box-shadow: 0 6px 20px rgba(var(--time-color-rgb), 0.42);
 }
 
@@ -1500,15 +1500,15 @@ body.is-loading {
         font-size: 0.72rem;
     }
 
-    /* Switch dock to sleek horizontal bottom bar on mobile */
+    /* Dock stays at the top on mobile, tucked below the HUD row */
     .nav-3d-dock {
-        top: auto;
-        bottom: max(12px, env(safe-area-inset-bottom));
+        top: calc(max(14px, env(safe-area-inset-top)) + 44px);
+        bottom: auto;
         left: 50%;
         right: auto;
         transform: translateX(-50%);
         flex-direction: row;
-        padding: 6px 10px;
+        padding: 5px 8px;
         gap: 6px;
         max-width: calc(100vw - 24px);
     }
@@ -1525,11 +1525,11 @@ body.is-loading {
 
     .nav-3d-dock a:hover,
     .nav-3d-dock a.active {
-        transform: translateY(-3px) scale(1.06);
+        transform: translateY(2px) scale(1.06);
     }
 
     .slide-3d {
-        padding: 68px 16px 88px;
+        padding: 120px 16px 40px;
     }
 
     .hero-3d {
@@ -1626,4 +1626,60 @@ body.is-loading {
         animation-iteration-count: 1 !important;
         transition-duration: 0.15s !important;
     }
+}
+
+/* ===== Extra interactions ===== */
+.type-caret {
+    display: inline-block;
+    width: 3px;
+    height: 0.95em;
+    margin-left: 4px;
+    background: var(--accent-cyan);
+    vertical-align: -0.1em;
+    animation: caretBlink 1s steps(1) infinite;
+}
+
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 32px;
+}
+
+.hero-stat strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.hero-stat span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.click-ripple {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-cyan);
+    pointer-events: none;
+    z-index: 19999;
+    transform: translate(-50%, -50%) scale(1);
+    animation: rippleOut 0.6s ease-out forwards;
+}
+
+@keyframes rippleOut { to { transform: translate(-50%, -50%) scale(8); opacity: 0; } }
+
+@media (max-width: 640px) {
+    .hero-stats { justify-content: center; gap: 20px; }
+    .hero-stat strong { font-size: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .type-caret, .click-ripple { animation: none; }
 }
