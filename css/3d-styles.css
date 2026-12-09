@@ -2047,3 +2047,48 @@ body.warp-mode .shape-portal { animation-duration: 3.5s; opacity: 0.65; }
     .shape-octahedron { width: 40px; height: 40px; top: 14%; right: 6%; }
     .shape-atom { width: 54px; height: 54px; top: 72%; right: 5%; }
 }
+
+/* ===== Mobile-Specific 3D Features ===== */
+@media (max-width: 640px) {
+    /* Curated 3D constellation visible on mobile */
+    .shape-prism { display: none; }
+    .shape-portal { display: none; }
+    .shape-mini-cube {
+        display: block;
+        top: 15%;
+        left: 6%;
+        width: 26px;
+        height: 26px;
+        opacity: 0.45;
+    }
+    .shape-mini-cube .mc-face { width: 26px; height: 26px; }
+    .shape-mini-cube .mc-1 { transform: rotateY(0deg) translateZ(13px); }
+    .shape-mini-cube .mc-2 { transform: rotateY(180deg) translateZ(13px); }
+    .shape-mini-cube .mc-3 { transform: rotateY(90deg) translateZ(13px); }
+    .shape-mini-cube .mc-4 { transform: rotateY(-90deg) translateZ(13px); }
+    .shape-mini-cube .mc-5 { transform: rotateX(90deg) translateZ(13px); }
+    .shape-mini-cube .mc-6 { transform: rotateX(-90deg) translateZ(13px); }
+
+    .shape-diamond {
+        display: block;
+        bottom: 10%;
+        left: 6%;
+        width: 32px;
+        height: 32px;
+        opacity: 0.38;
+    }
+
+    /* Tactile 3D touch-press depth on mobile */
+    .btn-3d:active,
+    .social-links-3d a:active,
+    .nav-3d-dock a:active {
+        transform: perspective(600px) translateZ(-8px) rotateX(8deg) scale(0.95) !important;
+        transition: transform 0.12s ease !important;
+    }
+
+    .timeline-item-3d:active,
+    .card-3d-wrapper:active .card-3d-face {
+        transform: perspective(800px) translateZ(-6px) rotateX(4deg) scale(0.985);
+        transition: transform 0.15s ease;
+    }
+}

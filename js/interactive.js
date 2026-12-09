@@ -184,3 +184,55 @@
         if (e.key.toLowerCase() === 'p' && !e.ctrlKey && !e.metaKey) toggleParallax();
     });
 })();
+
+// 7. Mobile Gyroscope 3D Parallax & Touch-Swipe 3D Bend
+(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (reduceMotion || !isCoarsePointer) return;
+
+    const shapesLayer = document.getElementById('shapes-3d-layer');
+    let gx = 0, gy = 0, cgx = 0, cgy = 0;
+
+    if ('DeviceOrientationEvent' in window) {
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.gamma === null || e.beta === null) return;
+            gx = Math.max(-1, Math.min(1, e.gamma / 30));
+            gy = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+        }, { passive: true });
+
+        (function gyroLoop() {
+            cgx += (gx - cgx) * 0.08;
+            cgy += (gy - cgy) * 0.08;
+            if (shapesLayer) {
+                shapesLayer.style.transform = `translate3d(${(cgx * 20).toFixed(1)}px, ${(cgy * 16).toFixed(1)}px, 0) rotateY(${(cgx * 6).toFixed(1)}deg) rotateX(${(-cgy * 6).toFixed(1)}deg)`;
+            }
+            requestAnimationFrame(gyroLoop);
+        })();
+    }
+
+    // Real-time 3D perspective bend while swiping vertically on mobile
+    let swipeStartY = null;
+    window.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.cube-stage')) return;
+        swipeStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+        if (swipeStartY === null) return;
+        const activeSlide = document.querySelector('.slide-3d.is-active');
+        if (!activeSlide) return;
+        const dy = e.touches[0].clientY - swipeStartY;
+        const clamped = Math.max(-90, Math.min(90, dy));
+        const tiltX = (clamped / 90) * 6;
+        activeSlide.style.transform = `perspective(1400px) rotateX(${tiltX.toFixed(2)}deg) translateZ(${(-Math.abs(clamped) * 0.25).toFixed(1)}px)`;
+    }, { passive: true });
+
+    const resetSwipeBend = () => {
+        swipeStartY = null;
+        const activeSlide = document.querySelector('.slide-3d.is-active');
+        if (activeSlide) activeSlide.style.transform = '';
+    };
+    window.addEventListener('touchend', resetSwipeBend, { passive: true });
+    window.addEventListener('touchcancel', resetSwipeBend, { passive: true });
+})();
